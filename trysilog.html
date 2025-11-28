@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Storage Supplies (SPA)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+      :root{
+        --bg:#f6f7fb;
+        --card:#ffffff;
+        --muted:#6b7280;
+        --accent:#0f172a;
+        --brand:#ddc435;
+        --accent-2:#2563eb;
+        --glass: rgba(255,255,255,0.6);
+      }
+      *{box-sizing:border-box}
+      @font-face { font-family: 'demibold'; src: url(demibold.ttf); }
+      @font-face { font-family: 'stick'; src: url(stick.ttf); }
+      body{ font-family:'demibold'; margin:0;background:var(--bg); color:#0f172a}
+      a{ color:inherit; text-decoration:none; font-family:'demibold';}
+
+      header.topbar{
+        background-image:url("header2.png");
+        background-size:1600px 100px;
+        box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2), 0 6px 20px 0 rgba(0,0,0,0.19);
+        padding:20px 30px;
+        display:flex;
+        align-items:center;
+        gap:25px;
+        position:sticky;
+        top:0;
+        z-index:60
+      }
+      .logo{ 
+        display:flex; 
+        gap:20px; 
+        align-items:center
+      }
+      .logo img{ 
+        height:60px
+      }
+      .search{
+        flex:1; 
+        display:flex; 
+        align-items:center;
+      }
+      .search input{ 
+        width:920px; 
+        padding:10px 14px; 
+        border-radius:8px; 
+        border:1px solid #e4e7ec; 
+        transition:0.3s; 
+        background:#f8fafc
+      }
+      .search input:hover{
+        border:3px solid #ccc30d; 
+      }
+      nav.main{ 
+        display:flex; 
+        gap:10px; 
+        align-items:center
+      }
+      .nav-btn{ 
+        padding:8px 12px; 
+        border-radius:8px; 
+        border:1px solid transparent; 
+        background:transparent; 
+        color:black; 
+        cursor:pointer; 
+        transition:0.3s
+      }
+      .nav-btn:hover{ 
+        background:#175C78; 
+        color:#fff; 
+      }
+      .nav-btn.active{ 
+        background:#175C78; 
+        color:#fff;
+      }
+
+      .categ{ 
+        transition:0.5s; 
+      }
+      .wrap{ 
+        max-width:1200px; 
+        margin:20px auto; 
+        padding:0 18px
+      }
+      .grid{ 
+        display:grid; 
+        grid-template-columns:200px 1fr; 
+        gap:18px
+      }
+      aside.sidebar{ 
+        background:var(--card); 
+        padding:12px; 
+        border-radius:10px; 
+        box-shadow:0 6px 18px rgba(20,20,40,0.04)
+      }
+      .card{ 
+        background:var(--card); 
+        padding:12px; 
+        border-radius:10px; 
+        box-shadow:0 6px 18px rgba(20,20,40,0.04)
+      }
+
+      .products{ 
+        display:grid; 
+        grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); 
+        gap:14px
+      }
+      .product{ 
+        border-radius:10px; 
+        overflow:hidden; 
+        border:1px solid #175C78; 
+        background:#fff; 
+        display:flex; 
+        flex-direction:column; 
+        transition: transform .2s
+      }
+      .product:hover{ 
+        transform: scale(1.1); 
+        box-shadow: 0 2px 6px 0 #195D82;
+      }
+      .product .img{ 
+        height:140px; 
+        background-size:cover; 
+        background-position:center
+      }
+      .product .body{ 
+        padding:10px; 
+        flex:1;display:flex; 
+        flex-direction:column
+      }
+      .product h4{ 
+        margin:0 0 6px; 
+        font-size:15px}
+      .muted{ 
+        color:var(--muted); 
+        font-size:13px
+      }
+      .price{ 
+        font-weight:700; 
+        margin-top:auto
+      }
+      .actions{ 
+        display:flex; 
+        gap:8px; 
+        margin-top:8px
+      }
+      .btn{ 
+        padding:8px 10px; 
+        border-radius:8px; 
+        border:0; 
+        cursor:pointer
+      }
+      .btn.primary{ 
+        background-color: #175C78; 
+        color:#fff
+      }
+      .btn.ghost{ 
+        background:transparent; 
+        color:var(--muted); 
+        transition:0.5s
+      }
+      .btn.ghost:hover{ 
+        color: black; 
+        background-color: #FFF7AD; 
+      }
+
+      .hero{ 
+        display:flex; 
+        align-items:center; 
+        gap:16px; 
+        margin-bottom:12px
+      }
+      .hero .title{ 
+        font-size:20px; 
+        font-weight:700
+      }
+      .logoText{ 
+        font-family: 'stick'; 
+        font-weight:700; 
+        color: #266496; 
+        background-image: linear-gradient(45deg, #266496 , #3F6A8C 33%, #7a6806 67%, #F4FAE1 87%); 
+        background-clip: text; 
+        -webkit-background-clip: text; 
+        -webkit-text-fill-color: transparent; 
+        filter: drop-shadow(2px 2px 4px white); 
+        font-size: 40px
+      }
+
+      .page{ 
+        display:none
+      }
+      .page.active{ 
+        display:block
+      }
+      .cart-list{ 
+        display:grid;
+        gap:10px
+      }
+      .cart-row{ 
+        display:flex; 
+        gap:12px; 
+        align-items:center; 
+        border-radius:8px; 
+        padding:10px; 
+        border:1px solid #eef2ff
+      }
+      .cart-row img{ 
+        width:64px; 
+        height:64px; 
+        object-fit:cover; 
+        border-radius:6px
+      }
+
+      .overlay{ 
+        position:fixed; 
+        inset:0;
+        background:rgba(10,12,20,0.5); 
+        display:flex;
+        align-items:center; 
+        justify-content:center; 
+        z-index:200
+      }
+      .qr-modal{ 
+        background:#fff; 
+        padding:18px; 
+        border-radius:10px; 
+        min-width:320px; 
+        max-width:420px; 
+        box-shadow:0 14px 40px rgba(10,20,40,0.4)
+      }
+
+      @media(max-width:880px){ .grid{grid-template-columns:1fr;} .sidebar{order:2}}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="logo">
+        <img src="logo.png" alt="makerlab"/>
+        <div class="logoText">SIGHT</div>
+      </div>
+
+      <div class="search">
+        <input id="searchInput" placeholder="Search for products, e.g. tape, box, marker..." oninput="applySearch()">
+      </div>
+
+      <nav class="main">
+        <button class="nav-btn" data-route="#/" onclick="navigate('#/')">Inventory</button>
+        <button class="nav-btn" data-route="#/cart" onclick="navigate('#/cart')">Cart (<span id="navCartCount">0</span>)</button>
+        <button class="nav-btn" data-route="#/account" onclick="navigate('#/account')">Account</button>
+      </nav>
+    </header>
+
+    <div class="wrap">
+      <div id="view-home" class="page active">
+        <div class="hero">
+          <div>
+            <div style="font-size:13px;color:var(--muted)">Welcome back, <strong id="userName">[Name]</strong></div>
+            <div class="title">Storage Supplies</div>
+          </div>
+          <div style="margin-left:auto" class="muted">Total stock: <strong id="totalStock">0</strong></div>
+        </div>
+
+        <div class="grid">
+          <aside class="sidebar">
+            <div style="margin-bottom:10px"><strong>Categories</strong></div>
+            <div class="categ" style="display:flex;flex-direction:column;gap:8px">
+              <button class="nav-btn ghost" onclick="filterCategory('all')">All</button>
+              <button class="nav-btn ghost" onclick="filterCategory('boxes')">Consumables</button>
+              <button class="nav-btn ghost" onclick="filterCategory('tape')">Furnitures</button>
+              <button class="nav-btn ghost" onclick="filterCategory('wrap')">Supplies</button>
+            </div>
+
+            <div style="margin-top:16px"><strong>Quick actions</strong></div>
+            <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
+              <button class="btn ghost" onclick="addSampleData()">Load sample data</button>
+              <button class="btn ghost" onclick="resetData()">Reset data</button>
+              <button class="btn ghost" onclick="openSupplyRoom()">Open Supply Room</button>
+            </div>
+          </aside>
+
+          <main>
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+                <div><strong>Products</strong><div class="muted">Browse and add to cart</div></div>
+                <div class="muted">Showing <span id="resultsCount">0</span> items</div>
+              </div>
+
+              <div class="products" id="productGrid"></div>
+            </div>
+          </main>
+        </div>
+      </div>
+
+      <div id="view-cart" class="page">
+        <div class="card">
+          <h3>Cart</h3>
+          <div id="cartList" class="cart-list" style="margin-top:8px">Your cart is empty.</div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+            <div class="muted">Total items: <strong id="cartCount">0</strong></div>
+            <div>
+              <button class="btn ghost" onclick="navigate('#/')">Continue shopping</button>
+              <button class="btn primary" onclick="checkout()">Checkout & Generate QR</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="view-account" class="page">
+        <div class="card">
+          <h3>Account</h3>
+          <div style="display:flex;gap:12px;align-items:center;margin-top:8px">
+            <img src="https://i.pravatar.cc/80?img=12" style="width:72px;height:72px;border-radius:10px;object-fit:cover">
+            <div>
+              <div><strong id="acctName">[Name]</strong></div>
+              <div class="muted">Supply Head</div>
+              <div style="margin-top:8px"><button class="btn ghost" onclick="logout()">Log out</button></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:12px" class="card">
+          <h4>Transaction History & Requests</h4>
+          <div id="historyAccount" style="margin-top:8px"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="qrOverlay" class="overlay" style="display:none">
+      <div class="qr-modal">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+          <div><strong>Transaction QR</strong><div class="muted small">Show this at the supply room</div></div>
+          <button class="btn ghost" onclick="closeQROverlay()">Close</button>
+        </div>
+
+        <div id="qrBox" style="display:flex;flex-direction:column;align-items:center;margin-top:12px"></div>
+
+        <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center">
+          <div class="muted" id="qrTxInfo"></div>
+          <div><button class="btn primary" onclick="downloadQR()">Download QR</button></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <script>
+      const LS_KEYS = {STOCK:'ml_stock', CART:'ml_cart', TX:'ml_tx'};
+      const sample = [
+        {id:'box-100', name:'Cardboard Box (Small)', stock:50, sku:'CB-S', cat:'boxes', img:'', maxQty:5, lastClaim:null},
+        {id:'box-200', name:'Cardboard Box (Large)', stock:20, sku:'CB-L', cat:'boxes', img:'', maxQty:5, lastClaim:null},
+        {id:'tape-1', name:'Packing Tape (48mm)', stock:100, sku:'PT-48', cat:'tape', img:'', maxQty:5, lastClaim:null},
+        {id:'bubble-1', name:'Bubble Wrap (1m roll)', stock:40, sku:'BW-1m', cat:'wrap', img:'', maxQty:5, lastClaim:null},
+        {id:'marker-1', name:'Permanent Marker (Black)', stock:80, sku:'MK-B', cat:'markers', img:'', maxQty:5, lastClaim:null},
+      ];
+
+      function saveStock(a){localStorage.setItem(LS_KEYS.STOCK, JSON.stringify(a))}
+      function loadStock(){const s=localStorage.getItem(LS_KEYS.STOCK); return s?JSON.parse(s):[]}
+      function saveCart(c){localStorage.setItem(LS_KEYS.CART, JSON.stringify(c))}
+      function loadCart(){const s=localStorage.getItem(LS_KEYS.CART); return s?JSON.parse(s):{}}
+      function saveTx(a){localStorage.setItem(LS_KEYS.TX, JSON.stringify(a))}
+      function loadTx(){const s=localStorage.getItem(LS_KEYS.TX); return s?JSON.parse(s):[]}
+
+      function addSampleData(){saveStock(sample); renderAll();}
+      function resetData(){if(confirm('Clear all app data?')){localStorage.removeItem(LS_KEYS.STOCK);localStorage.removeItem(LS_KEYS.CART);localStorage.removeItem(LS_KEYS.TX);localStorage.removeItem('extraRequests');renderAll();}}
+
+      function navigate(hash){location.hash = hash; renderRoute();}
+      function renderRoute(){
+        const hash = location.hash || '#/';
+        document.querySelectorAll('header.topbar .nav-btn').forEach(b=>{b.classList.toggle('active', b.getAttribute('data-route')===hash)});
+        document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+        if(hash === '#/cart'){document.getElementById('view-cart').classList.add('active')}
+        else if(hash === '#/account'){document.getElementById('view-account').classList.add('active')}
+        else{document.getElementById('view-home').classList.add('active')}
+        renderProducts(); renderCart(); renderHistory(); renderRequests(); updateTotalStock();
+      }
+
+      let currentCategory = 'all';
+      let currentQuery='';
+      function filterCategory(cat){currentCategory = cat; renderProducts();}
+      function applySearch(){currentQuery = document.getElementById('searchInput').value.trim().toLowerCase(); renderProducts();}
+
+      function renderProducts(){
+        const grid = document.getElementById('productGrid');
+        const inv = loadStock();
+        let items = inv.slice();
+        if(currentCategory !== 'all') items = items.filter(i=>i.cat===currentCategory);
+        if(currentQuery) items = items.filter(i=> (i.name+' '+i.sku).toLowerCase().includes(currentQuery));
+        grid.innerHTML='';
+
+        items.forEach(it=>{
+          const card = document.createElement('div');
+          card.className='product';
+
+          const lastClaim = it.lastClaim ? new Date(it.lastClaim) : null;
+          const nextAllowed = lastClaim ? new Date(lastClaim.getTime() + 3*24*60*60*1000) : null;
+          const lastClaimText = lastClaim ? `Last claimed: ${lastClaim.toLocaleDateString()}` : '';
+          const nextClaimText = nextAllowed ? `Next allowed: ${nextAllowed.toLocaleDateString()}` : '';
+
+          card.innerHTML = `
+            <div class="img" style="background-image:url('${it.img}')"></div>
+            <div class="body">
+              <h4>${escapeHtml(it.name)}</h4>
+              <div class="muted">
+                SKU: ${it.sku} • In stock: <strong id="stock-${it.id}">${it.stock}</strong><br>
+                Max per purchase: ${it.maxQty}<br>
+                ${lastClaimText} ${lastClaimText && nextClaimText ? '• ' : ''} ${nextClaimText}
+              </div>
+              <div class="actions">
+                <input type="number" id="qty-${it.id}" min="1" max="${it.maxQty}" value="1" style="width:48px">
+                <button class="btn primary" onclick="addToCart('${it.id}')">Add</button>
+              </div>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+        document.getElementById('resultsCount').innerText = items.length;
+      }
+
+      function updateTotalStock(){
+        const total = loadStock().reduce((s,i)=>s+i.stock,0);
+        document.getElementById('totalStock').innerText = total;
+      }
+
+      function addToCart(id){
+        const inv = loadStock();
+        const cart = loadCart();
+        const it = inv.find(i=>i.id===id);
+        if(!it){alert('Item not found'); return;}
+
+        const qtyInput = document.getElementById(`qty-${id}`);
+        let qty = parseInt(qtyInput.value) || 1;
+
+        const now = new Date();
+        const lastClaim = it.lastClaim ? new Date(it.lastClaim) : null;
+        const nextAllowed = lastClaim ? new Date(lastClaim.getTime() + 3*24*60*60*1000) : null;
+        if(nextAllowed && now < nextAllowed){
+          alert(`Cannot claim yet. Next allowed date: ${nextAllowed.toLocaleDateString()}`);
+          return;
+        }
+
+        if(qty > it.maxQty){
+          const reason = prompt(`You exceed the max (${it.maxQty}). Enter reason for extra request:`);
+          if(!reason) return;
+          const extra = loadExtraRequests();
+          extra.push({id,it,qty,reason,date:now.toISOString()});
+          saveExtraRequests(extra);
+          alert('Extra request submitted!');
+          return;
+        }
+
+        if(qty>it.stock){alert('Not enough stock'); return;}
+
+        cart[id] = (cart[id]||0)+qty;
+        it.stock -= qty;
+        it.lastClaim = now.toISOString();
+
+        saveStock(inv); saveCart(cart);
+        renderCart();
+        updateProductReminder(id);
+        updateTotalStock();
+        updateCartNavCount();
+      }
+
+      function updateProductReminder(id){
+        const inv = loadStock();
+        const it = inv.find(i=>i.id===id);
+        if(!it) return;
+        const lastClaim = it.lastClaim ? new Date(it.lastClaim) : null;
+        const nextAllowed = lastClaim ? new Date(lastClaim.getTime() + 3*24*60*60*1000) : null;
+        const lastClaimText = lastClaim ? `Last claimed: ${lastClaim.toLocaleDateString()}` : '';
+        const nextClaimText = nextAllowed ? `Next allowed: ${nextAllowed.toLocaleDateString()}` : '';
+
+        const stockDiv = document.getElementById(`stock-${id}`);
+        if(stockDiv){
+          stockDiv.parentElement.innerHTML = `
+            SKU: ${it.sku} • In stock: <strong id="stock-${it.id}">${it.stock}</strong><br>
+            Max per purchase: ${it.maxQty}<br>
+            ${lastClaimText} ${lastClaimText && nextClaimText ? '• ' : ''} ${nextClaimText}
+          `;
+        }
+      }
+
+      function loadExtraRequests(){return JSON.parse(localStorage.getItem('extraRequests')||'[]')}
+      function saveExtraRequests(a){localStorage.setItem('extraRequests',JSON.stringify(a))}
+
+      function renderCart(){
+        const cart = loadCart();
+        const inv = loadStock();
+        const list = document.getElementById('cartList');
+        list.innerHTML='';
+        let count=0;
+        for(const id in cart){
+          const it = inv.find(i=>i.id===id);
+          if(!it) continue;
+          const row = document.createElement('div');
+          row.className='cart-row';
+          row.innerHTML = `<img src="${it.img}"><div style="flex:1"><strong>${it.name}</strong><br>${cart[id]} pcs</div>
+            <button class="btn ghost" onclick="removeFromCart('${id}')">Remove</button>`;
+          list.appendChild(row);
+          count += cart[id];
+        }
+        if(count===0) list.innerHTML='Your cart is empty.';
+        document.getElementById('cartCount').innerText = count;
+        updateCartNavCount();
+      }
+
+      function removeFromCart(id){
+        const cart = loadCart();
+        const inv = loadStock();
+        const qty = cart[id];
+        delete cart[id];
+        const it = inv.find(i=>i.id===id);
+        if(it) it.stock += qty;
+        saveCart(cart); saveStock(inv);
+        renderCart(); updateProductReminder(id); updateTotalStock();
+      }
+
+      function updateCartNavCount(){
+        const cart = loadCart();
+        const count = Object.values(cart).reduce((a,b)=>a+b,0);
+        document.getElementById('navCartCount').innerText = count;
+      }
+
+      function checkout(){
+        const cart = loadCart();
+        if(Object.keys(cart).length===0){alert('Cart empty'); return;}
+        const tx = loadTx();
+        const txId = 'TX-'+Date.now();
+        tx.push({id:txId, cart, date:new Date().toISOString()});
+        saveTx(tx);
+        saveCart({});
+        renderCart();
+        showQR(txId);
+      }
+
+      function showQR(txId){
+        const overlay = document.getElementById('qrOverlay');
+        overlay.style.display='flex';
+        const qrBox = document.getElementById('qrBox');
+        qrBox.innerHTML='';
+        new QRCode(qrBox,{text:txId,width:200,height:200});
+        document.getElementById('qrTxInfo').innerText = `Transaction ID: ${txId}`;
+      }
+      function closeQROverlay(){document.getElementById('qrOverlay').style.display='none'}
+      function downloadQR(){alert('Implement download if needed')}
+
+      function renderHistory(){
+        const txs = loadTx();
+        const container = document.getElementById('historyAccount');
+        container.innerHTML='';
+        txs.forEach(t=>{
+          const div = document.createElement('div');
+          div.style.marginBottom='6px';
+          div.textContent=`${new Date(t.date).toLocaleString()}: ${Object.entries(t.cart).map(([id,q])=>`${id} x${q}`).join(', ')}`;
+          container.appendChild(div);
+        });
+      }
+
+      function renderRequests(){
+        const reqs = loadExtraRequests();
+        // optional: render in account page
+      }
+
+      function escapeHtml(str){return str.replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+
+      function logout(){alert('Implement logout')}
+      function openSupplyRoom(){alert('Implement supply room')}
+
+      renderRoute();
+      window.addEventListener('hashchange', renderRoute);
+    </script>
+  </body>
+</html>
